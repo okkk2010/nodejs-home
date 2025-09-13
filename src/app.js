@@ -35,6 +35,21 @@ app.get('/vision', (req, res) => {
   res.render('vision', { title: '미래 비전' });
 });
 
+
+app.get('/about', (req, res) => {
+  res.render('about', { title: 'about' });
+});
+
+app.get('/login', (req, res) => {
+  res.render('login', { title: 'login' });
+});
+
+app.post('/login/action', (req, res) => {
+  const { id, pw } = req.body;
+  res.render('loginAction', { title: 'Login Action', id, pw });
+  console.log(`Received login data - ID: ${id}, PW: ${pw}`);
+});
+
 // 서버 실행
 app.listen(port, () => {
   console.log(`서버가 http://localhost:${port} 에서 실행 중입니다.`);
